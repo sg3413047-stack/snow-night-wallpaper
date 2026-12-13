@@ -1,0 +1,32 @@
+{
+  "id": "scene",
+  "name": "雪夜街头",
+  "frame": {
+    "minX": -1500,
+    "minY": -1500,
+    "maxX": 1500,
+    "maxY": 1500
+  },
+  "groups": [
+    {
+      "id": 1,
+      "skel": "illust_dating23_1.skel",
+      "atlas": "illust_dating23_1.atlas"
+    },
+    {
+      "id": 2,
+      "skel": "illust_dating23_1.skel",
+      "atlas": "illust_dating23_1.atlas"
+    },
+    {
+      "id": 3,
+      "skel": "illust_dating23_2.skel",
+      "atlas": "illust_dating23_2.atlas"
+    },
+    {
+      "id": 4,
+      "skel": "illust_dating23_2.skel",
+      "atlas": "illust_dating23_2.atlas"
+    }
+  ]
+}

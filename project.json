@@ -1,0 +1,36 @@
+{
+	"contentrating" : "Mature",
+	"description" : "所有设置都在画面内的设置面板里（右下角齿轮）。\n可以切换和谐版以及未和谐版本。",
+	"file" : "index.html",
+	"general" : 
+	{
+		"properties" : 
+		{
+			"panel" : 
+			{
+				"index" : 0,
+				"order" : 100,
+				"text" : "显示屏幕内设置面板（右下角齿轮 / 重置按钮）",
+				"type" : "bool",
+				"value" : true
+			},
+			"schemecolor" : 
+			{
+				"order" : 0,
+				"text" : "ui_browse_properties_scheme_color",
+				"type" : "color",
+				"value" : "0 0 0"
+			}
+		}
+	},
+	"preview" : "preview.gif",
+	"ratingsex" : "full",
+	"ratingviolence" : "none",
+	"tags" : [ "Girls" ],
+	"title" : "【互动/Interactive】Brown Dust 2 - Guest/有缘之客 23 - Luvencia(Override Santa)/卢班希亚（疾驰圣诞）",
+	"type" : "Web",
+	"version" : 4,
+	"visibility" : "public",
+	"workshopid" : "3850950145",
+	"workshopurl" : "steam://url/CommunityFilePage/3850950145"
+}

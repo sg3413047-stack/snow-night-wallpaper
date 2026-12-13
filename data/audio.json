@@ -1,0 +1,801 @@
+{
+ "schemaVersion": 1,
+ "voiceLanguage": "JP",
+ "models": {
+  "scene": {
+   "points": {
+    "1/2": {
+     "mix": [
+      {
+       "fx": "sfx_mix1_2_1",
+       "voice": "voice_mix1_2_1"
+      },
+      {
+       "fx": "sfx_mix1_2_2",
+       "voice": "voice_mix1_2_2"
+      }
+     ],
+     "motion": [
+      {
+       "fx": "sfx_motion1_3"
+      }
+     ]
+    },
+    "1/1": {
+     "mix": [
+      {
+       "fx": "sfx_mix1_1_1",
+       "voice": "voice_mix1_1_1"
+      }
+     ]
+    },
+    "2/1": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_1_1",
+       "voice": "voice_mix2_1_1"
+      }
+     ]
+    },
+    "2/2": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_2_1",
+       "voice": "voice_mix2_2_1"
+      }
+     ]
+    },
+    "2/3": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_3_1",
+       "voice": "voice_mix2_3_1"
+      }
+     ]
+    },
+    "2/4": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_4_1",
+       "voice": "voice_mix2_4_1"
+      }
+     ]
+    },
+    "2/5": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_5_1",
+       "voice": "voice_mix2_5_1"
+      }
+     ]
+    },
+    "2/6": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_6_1",
+       "voice": "voice_mix2_6_1"
+      }
+     ]
+    },
+    "2/7": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_7_1",
+       "voice": "voice_mix2_7_1"
+      },
+      {
+       "fx": "sfx_mix2_7_2",
+       "voice": "voice_mix2_7_2"
+      },
+      {
+       "fx": "sfx_mix2_7_3",
+       "voice": "voice_mix2_7_3"
+      }
+     ]
+    },
+    "2/8": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_8_1",
+       "voice": "voice_mix2_8_1"
+      }
+     ]
+    },
+    "2/9": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_9_1",
+       "voice": "voice_mix2_9_1"
+      }
+     ]
+    },
+    "2/10": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_10_1",
+       "voice": "voice_mix2_10_1"
+      },
+      {
+       "fx": "sfx_mix2_10_2",
+       "voice": "voice_mix2_10_2"
+      },
+      {
+       "fx": "sfx_mix2_10_3",
+       "voice": "voice_mix2_10_3"
+      }
+     ]
+    },
+    "2/11": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_11_1",
+       "voice": "voice_mix2_11_1"
+      }
+     ]
+    },
+    "2/12": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_12_1",
+       "voice": "voice_mix2_12_1"
+      }
+     ]
+    },
+    "2/13": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_13_1",
+       "voice": "voice_mix2_13_1"
+      }
+     ]
+    },
+    "2/14": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_14_1",
+       "voice": "voice_mix2_14_1"
+      }
+     ]
+    },
+    "2/15": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_15_1",
+       "voice": "voice_mix2_15_1"
+      }
+     ]
+    },
+    "2/16": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_16_1",
+       "voice": "voice_mix2_16_1"
+      }
+     ]
+    },
+    "2/17": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_17_1",
+       "voice": "voice_mix2_17_1"
+      }
+     ]
+    },
+    "2/18": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_18_1",
+       "voice": "voice_mix2_18_1"
+      }
+     ]
+    },
+    "2/19": {
+     "mix": [
+      {
+       "fx": "sfx_mix2_19_1",
+       "voice": "voice_mix2_19_1"
+      }
+     ]
+    },
+    "2/20": {
+     "motion": [
+      {
+       "fx": "sfx_motion2_20",
+       "voice": "voice_motion2_20"
+      }
+     ]
+    },
+    "3/6": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_6_1",
+       "voice": "voice_mix3_6_1"
+      }
+     ]
+    },
+    "3/7": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_7_1",
+       "voice": "voice_mix3_7_1"
+      }
+     ]
+    },
+    "4/12": {
+     "mix": [
+      {
+       "voice": "voice_mix4_12_1",
+       "fx": "sfx_mix4_12_1"
+      }
+     ]
+    },
+    "3/5": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_5_1",
+       "voice": "voice_mix3_5_1"
+      }
+     ]
+    },
+    "3/8": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_8_1",
+       "voice": "voice_mix3_8_1"
+      }
+     ]
+    },
+    "4/14": {
+     "mix": [
+      {
+       "voice": "voice_mix4_14_1",
+       "fx": "sfx_mix4_14_1"
+      }
+     ]
+    },
+    "3/15": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_15_1",
+       "voice": "voice_mix3_15_1"
+      }
+     ]
+    },
+    "4/6": {
+     "mix": [
+      {
+       "voice": "voice_mix4_6_1",
+       "fx": "sfx_mix4_6_1"
+      }
+     ]
+    },
+    "3/2": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_2_1",
+       "voice": "voice_mix3_2_1"
+      }
+     ]
+    },
+    "3/3": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_3_1",
+       "voice": "voice_mix3_3_1"
+      }
+     ]
+    },
+    "3/4": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_4_1",
+       "voice": "voice_mix3_4_1"
+      }
+     ]
+    },
+    "4/3": {
+     "mix": [
+      {
+       "voice": "voice_mix4_3_1",
+       "fx": "sfx_mix4_3_1"
+      }
+     ]
+    },
+    "4/4": {
+     "mix": [
+      {
+       "voice": "voice_mix4_4_1",
+       "fx": "sfx_mix4_4_1"
+      }
+     ]
+    },
+    "4/5": {
+     "mix": [
+      {
+       "voice": "voice_mix4_5_1",
+       "fx": "sfx_mix4_5_1"
+      }
+     ]
+    },
+    "4/1": {
+     "mix": [
+      {
+       "voice": "voice_mix4_1_1",
+       "fx": "sfx_mix4_1_1"
+      }
+     ]
+    },
+    "3/1": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_1_1",
+       "voice": "voice_mix3_1_1"
+      }
+     ]
+    },
+    "3/16": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_16_1",
+       "voice": "voice_mix3_16_1"
+      }
+     ]
+    },
+    "3/18": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_18_1",
+       "voice": "voice_mix3_18_1"
+      }
+     ]
+    },
+    "3/9": {
+     "mix": [
+      {
+       "voice": "voice_mix3_9_1"
+      }
+     ]
+    },
+    "3/12": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_12_1",
+       "voice": "voice_mix3_12_1"
+      }
+     ]
+    },
+    "3/21": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_21_1",
+       "voice": "voice_mix3_21_1"
+      }
+     ]
+    },
+    "3/10": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_10_1",
+       "voice": "voice_mix3_10_1"
+      }
+     ]
+    },
+    "3/11": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_11_1",
+       "voice": "voice_mix3_11_1"
+      }
+     ]
+    },
+    "3/22": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_22_1",
+       "voice": "voice_mix3_22_1"
+      }
+     ]
+    },
+    "4/7": {
+     "mix": [
+      {
+       "voice": "voice_mix4_7_1",
+       "fx": "sfx_mix4_7_1"
+      }
+     ]
+    },
+    "3/20": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_20_1",
+       "voice": "voice_mix3_20_1"
+      }
+     ]
+    },
+    "3/23": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_23_1",
+       "voice": "voice_mix3_23_1"
+      }
+     ]
+    },
+    "3/24": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_24_1",
+       "voice": "voice_mix3_24_1"
+      }
+     ]
+    },
+    "4/8": {
+     "mix": [
+      {
+       "voice": "voice_mix4_8_1",
+       "fx": "sfx_mix4_8_1"
+      }
+     ]
+    },
+    "4/13": {
+     "mix": [
+      {
+       "voice": "voice_mix4_13_1",
+       "fx": "sfx_mix4_13_1"
+      }
+     ]
+    },
+    "4/20": {
+     "mix": [
+      {
+       "voice": "voice_mix4_20_1",
+       "fx": "sfx_mix4_20_1"
+      }
+     ]
+    },
+    "4/21": {
+     "mix": [
+      {
+       "voice": "voice_mix4_21_1",
+       "fx": "sfx_mix4_21_1"
+      }
+     ]
+    },
+    "3/13": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_13_1",
+       "voice": "voice_mix3_13_1"
+      }
+     ]
+    },
+    "3/14": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_14_1",
+       "voice": "voice_mix3_14_1"
+      }
+     ]
+    },
+    "4/10": {
+     "mix": [
+      {
+       "voice": "voice_mix4_10_1",
+       "fx": "sfx_mix4_10_1"
+      }
+     ]
+    },
+    "4/15": {
+     "mix": [
+      {
+       "voice": "voice_mix4_15_1",
+       "fx": "sfx_mix4_15_1"
+      }
+     ]
+    },
+    "4/22": {
+     "mix": [
+      {
+       "voice": "voice_mix4_22_1",
+       "fx": "sfx_mix4_22_1"
+      }
+     ]
+    },
+    "4/23": {
+     "mix": [
+      {
+       "voice": "voice_mix4_23_1",
+       "fx": "sfx_mix4_23_1"
+      }
+     ]
+    },
+    "3/17": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_17_1",
+       "voice": "voice_mix3_17_1"
+      }
+     ]
+    },
+    "4/16": {
+     "mix": [
+      {
+       "voice": "voice_mix4_16_1",
+       "fx": "sfx_mix4_16_1"
+      }
+     ]
+    },
+    "4/19": {
+     "mix": [
+      {
+       "voice": "voice_mix4_19_1",
+       "fx": "sfx_mix4_19_1"
+      }
+     ]
+    },
+    "3/19": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_19_1",
+       "voice": "voice_mix3_19_1"
+      }
+     ]
+    },
+    "4/18": {
+     "mix": [
+      {
+       "voice": "voice_mix4_18_1",
+       "fx": "sfx_mix4_18_1"
+      }
+     ]
+    },
+    "4/17": {
+     "mix": [
+      {
+       "voice": "voice_mix4_17_1",
+       "fx": "sfx_mix4_17_1"
+      }
+     ]
+    },
+    "3/27": {
+     "motion": [
+      {
+       "fx": "sfx_motion3_27",
+       "voice": "voice_motion3_27"
+      },
+      {
+       "fx": "sfx_motion3_27",
+       "voice": "voice_motion3_27"
+      }
+     ]
+    },
+    "4/2": {
+     "mix": [
+      {
+       "voice": "voice_mix4_2_1",
+       "fx": "sfx_mix4_2_1"
+      }
+     ]
+    },
+    "4/9": {
+     "mix": [
+      {
+       "voice": "voice_mix4_9_1",
+       "fx": "sfx_mix4_9_1"
+      }
+     ]
+    },
+    "4/11": {
+     "mix": [
+      {
+       "voice": "voice_mix4_11_1",
+       "fx": "sfx_mix4_11_1"
+      }
+     ]
+    },
+    "4/24": {
+     "mix": [
+      {
+       "voice": "voice_mix4_24_1",
+       "fx": "sfx_mix4_24_1"
+      }
+     ]
+    },
+    "3/26": {
+     "mix": [
+      {
+       "fx": "sfx_mix3_26_1"
+      }
+     ]
+    },
+    "3/25": {
+     "mix": [
+      {
+       "voice": "voice_mix3_25_1"
+      }
+     ]
+    },
+    "4/25": {
+     "mix": [
+      {}
+     ]
+    },
+    "4/0": {
+     "mix": [
+      {}
+     ]
+    }
+   },
+   "scores": {}
+  }
+ },
+ "files": {
+  "bgm_intro": "assets/audio/bgm/intro.ogg",
+  "bgm_loop": "assets/audio/bgm/loop.ogg",
+  "amb_night": "assets/audio/amb/night.ogg",
+  "sfx_mix1_2_1": "assets/audio/sfx/mix1_2_1.ogg",
+  "voice_mix1_2_1": "assets/audio/voice_int/mix1_2_1.ogg",
+  "sfx_mix1_2_2": "assets/audio/sfx/mix1_2_2.ogg",
+  "voice_mix1_2_2": "assets/audio/voice_int/mix1_2_2.ogg",
+  "sfx_motion1_3": "assets/audio/sfx/motion1_3.ogg",
+  "sfx_mix1_1_1": "assets/audio/sfx/mix1_1_1.ogg",
+  "voice_mix1_1_1": "assets/audio/voice_int/mix1_1_1.ogg",
+  "sfx_mix2_1_1": "assets/audio/sfx/mix2_1_1.ogg",
+  "voice_mix2_1_1": "assets/audio/voice_int/mix2_1_1.ogg",
+  "sfx_mix2_2_1": "assets/audio/sfx/mix2_2_1.ogg",
+  "voice_mix2_2_1": "assets/audio/voice_int/mix2_2_1.ogg",
+  "sfx_mix2_3_1": "assets/audio/sfx/mix2_3_1.ogg",
+  "voice_mix2_3_1": "assets/audio/voice_int/mix2_3_1.ogg",
+  "sfx_mix2_4_1": "assets/audio/sfx/mix2_4_1.ogg",
+  "voice_mix2_4_1": "assets/audio/voice_int/mix2_4_1.ogg",
+  "sfx_mix2_5_1": "assets/audio/sfx/mix2_5_1.ogg",
+  "voice_mix2_5_1": "assets/audio/voice_int/mix2_5_1.ogg",
+  "sfx_mix2_6_1": "assets/audio/sfx/mix2_6_1.ogg",
+  "voice_mix2_6_1": "assets/audio/voice_int/mix2_6_1.ogg",
+  "sfx_mix2_7_1": "assets/audio/sfx/mix2_7_1.ogg",
+  "voice_mix2_7_1": "assets/audio/voice_int/mix2_7_1.ogg",
+  "sfx_mix2_7_2": "assets/audio/sfx/mix2_7_2.ogg",
+  "voice_mix2_7_2": "assets/audio/voice_int/mix2_7_2.ogg",
+  "sfx_mix2_7_3": "assets/audio/sfx/mix2_7_3.ogg",
+  "voice_mix2_7_3": "assets/audio/voice_int/mix2_7_3.ogg",
+  "sfx_mix2_8_1": "assets/audio/sfx/mix2_8_1.ogg",
+  "voice_mix2_8_1": "assets/audio/voice_int/mix2_8_1.ogg",
+  "sfx_mix2_9_1": "assets/audio/sfx/mix2_9_1.ogg",
+  "voice_mix2_9_1": "assets/audio/voice_int/mix2_9_1.ogg",
+  "sfx_mix2_10_1": "assets/audio/sfx/mix2_10_1.ogg",
+  "voice_mix2_10_1": "assets/audio/voice_int/mix2_10_1.ogg",
+  "sfx_mix2_10_2": "assets/audio/sfx/mix2_10_2.ogg",
+  "voice_mix2_10_2": "assets/audio/voice_int/mix2_10_2.ogg",
+  "sfx_mix2_10_3": "assets/audio/sfx/mix2_10_3.ogg",
+  "voice_mix2_10_3": "assets/audio/voice_int/mix2_10_3.ogg",
+  "sfx_mix2_11_1": "assets/audio/sfx/mix2_11_1.ogg",
+  "voice_mix2_11_1": "assets/audio/voice_int/mix2_11_1.ogg",
+  "sfx_mix2_12_1": "assets/audio/sfx/mix2_12_1.ogg",
+  "voice_mix2_12_1": "assets/audio/voice_int/mix2_12_1.ogg",
+  "sfx_mix2_13_1": "assets/audio/sfx/mix2_13_1.ogg",
+  "voice_mix2_13_1": "assets/audio/voice_int/mix2_13_1.ogg",
+  "sfx_mix2_14_1": "assets/audio/sfx/mix2_14_1.ogg",
+  "voice_mix2_14_1": "assets/audio/voice_int/mix2_14_1.ogg",
+  "sfx_mix2_15_1": "assets/audio/sfx/mix2_15_1.ogg",
+  "voice_mix2_15_1": "assets/audio/voice_int/mix2_15_1.ogg",
+  "sfx_mix2_16_1": "assets/audio/sfx/mix2_16_1.ogg",
+  "voice_mix2_16_1": "assets/audio/voice_int/mix2_16_1.ogg",
+  "sfx_mix2_17_1": "assets/audio/sfx/mix2_17_1.ogg",
+  "voice_mix2_17_1": "assets/audio/voice_int/mix2_17_1.ogg",
+  "sfx_mix2_18_1": "assets/audio/sfx/mix2_18_1.ogg",
+  "voice_mix2_18_1": "assets/audio/voice_int/mix2_18_1.ogg",
+  "sfx_mix2_19_1": "assets/audio/sfx/mix2_19_1.ogg",
+  "voice_mix2_19_1": "assets/audio/voice_int/mix2_19_1.ogg",
+  "sfx_motion2_20": "assets/audio/sfx/motion2_20.ogg",
+  "voice_motion2_20": "assets/audio/voice_int/motion2_20.ogg",
+  "sfx_mix3_6_1": "assets/audio/sfx/mix3_6_1.ogg",
+  "voice_mix3_6_1": "assets/audio/voice_int/mix3_6_1.ogg",
+  "sfx_mix3_7_1": "assets/audio/sfx/mix3_7_1.ogg",
+  "voice_mix3_7_1": "assets/audio/voice_int/mix3_7_1.ogg",
+  "voice_mix4_12_1": "assets/audio/voice_int/mix4_12_1.ogg",
+  "sfx_mix3_5_1": "assets/audio/sfx/mix3_5_1.ogg",
+  "voice_mix3_5_1": "assets/audio/voice_int/mix3_5_1.ogg",
+  "sfx_mix3_8_1": "assets/audio/sfx/mix3_8_1.ogg",
+  "voice_mix3_8_1": "assets/audio/voice_int/mix3_8_1.ogg",
+  "voice_mix4_14_1": "assets/audio/voice_int/mix4_14_1.ogg",
+  "sfx_mix3_15_1": "assets/audio/sfx/mix3_15_1.ogg",
+  "voice_mix3_15_1": "assets/audio/voice_int/mix3_15_1.ogg",
+  "voice_mix4_6_1": "assets/audio/voice_int/mix4_6_1.ogg",
+  "sfx_mix3_2_1": "assets/audio/sfx/mix3_2_1.ogg",
+  "voice_mix3_2_1": "assets/audio/voice_int/mix3_2_1.ogg",
+  "sfx_mix3_3_1": "assets/audio/sfx/mix3_3_1.ogg",
+  "voice_mix3_3_1": "assets/audio/voice_int/mix3_3_1.ogg",
+  "sfx_mix3_4_1": "assets/audio/sfx/mix3_4_1.ogg",
+  "voice_mix3_4_1": "assets/audio/voice_int/mix3_4_1.ogg",
+  "voice_mix4_3_1": "assets/audio/voice_int/mix4_3_1.ogg",
+  "voice_mix4_4_1": "assets/audio/voice_int/mix4_4_1.ogg",
+  "voice_mix4_5_1": "assets/audio/voice_int/mix4_5_1.ogg",
+  "voice_mix4_1_1": "assets/audio/voice_int/mix4_1_1.ogg",
+  "sfx_mix3_1_1": "assets/audio/sfx/mix3_1_1.ogg",
+  "voice_mix3_1_1": "assets/audio/voice_int/mix3_1_1.ogg",
+  "sfx_mix3_16_1": "assets/audio/sfx/mix3_16_1.ogg",
+  "voice_mix3_16_1": "assets/audio/voice_int/mix3_16_1.ogg",
+  "sfx_mix3_18_1": "assets/audio/sfx/mix3_18_1.ogg",
+  "voice_mix3_18_1": "assets/audio/voice_int/mix3_18_1.ogg",
+  "voice_mix3_9_1": "assets/audio/voice_int/mix3_9_1.ogg",
+  "sfx_mix3_12_1": "assets/audio/sfx/mix3_12_1.ogg",
+  "voice_mix3_12_1": "assets/audio/voice_int/mix3_12_1.ogg",
+  "sfx_mix3_21_1": "assets/audio/sfx/mix3_21_1.ogg",
+  "voice_mix3_21_1": "assets/audio/voice_int/mix3_21_1.ogg",
+  "sfx_mix3_10_1": "assets/audio/sfx/mix3_10_1.ogg",
+  "voice_mix3_10_1": "assets/audio/voice_int/mix3_10_1.ogg",
+  "sfx_mix3_11_1": "assets/audio/sfx/mix3_11_1.ogg",
+  "voice_mix3_11_1": "assets/audio/voice_int/mix3_11_1.ogg",
+  "sfx_mix3_22_1": "assets/audio/sfx/mix3_22_1.ogg",
+  "voice_mix3_22_1": "assets/audio/voice_int/mix3_22_1.ogg",
+  "voice_mix4_7_1": "assets/audio/voice_int/mix4_7_1.ogg",
+  "sfx_mix3_20_1": "assets/audio/sfx/mix3_20_1.ogg",
+  "voice_mix3_20_1": "assets/audio/voice_int/mix3_20_1.ogg",
+  "sfx_mix3_23_1": "assets/audio/sfx/mix3_23_1.ogg",
+  "voice_mix3_23_1": "assets/audio/voice_int/mix3_23_1.ogg",
+  "sfx_mix3_24_1": "assets/audio/sfx/mix3_24_1.ogg",
+  "voice_mix3_24_1": "assets/audio/voice_int/mix3_24_1.ogg",
+  "voice_mix4_8_1": "assets/audio/voice_int/mix4_8_1.ogg",
+  "voice_mix4_13_1": "assets/audio/voice_int/mix4_13_1.ogg",
+  "voice_mix4_20_1": "assets/audio/voice_int/mix4_20_1.ogg",
+  "voice_mix4_21_1": "assets/audio/voice_int/mix4_21_1.ogg",
+  "sfx_mix3_13_1": "assets/audio/sfx/mix3_13_1.ogg",
+  "voice_mix3_13_1": "assets/audio/voice_int/mix3_13_1.ogg",
+  "sfx_mix3_14_1": "assets/audio/sfx/mix3_14_1.ogg",
+  "voice_mix3_14_1": "assets/audio/voice_int/mix3_14_1.ogg",
+  "voice_mix4_10_1": "assets/audio/voice_int/mix4_10_1.ogg",
+  "voice_mix4_15_1": "assets/audio/voice_int/mix4_15_1.ogg",
+  "voice_mix4_22_1": "assets/audio/voice_int/mix4_22_1.ogg",
+  "voice_mix4_23_1": "assets/audio/voice_int/mix4_23_1.ogg",
+  "sfx_mix3_17_1": "assets/audio/sfx/mix3_17_1.ogg",
+  "voice_mix3_17_1": "assets/audio/voice_int/mix3_17_1.ogg",
+  "voice_mix4_16_1": "assets/audio/voice_int/mix4_16_1.ogg",
+  "voice_mix4_19_1": "assets/audio/voice_int/mix4_19_1.ogg",
+  "sfx_mix3_19_1": "assets/audio/sfx/mix3_19_1.ogg",
+  "voice_mix3_19_1": "assets/audio/voice_int/mix3_19_1.ogg",
+  "voice_mix4_18_1": "assets/audio/voice_int/mix4_18_1.ogg",
+  "voice_mix4_17_1": "assets/audio/voice_int/mix4_17_1.ogg",
+  "sfx_motion3_27": "assets/audio/sfx/motion3_27.ogg",
+  "voice_motion3_27": "assets/audio/voice_int/motion3_27.ogg",
+  "voice_mix4_2_1": "assets/audio/voice_int/mix4_2_1.ogg",
+  "voice_mix4_9_1": "assets/audio/voice_int/mix4_9_1.ogg",
+  "voice_mix4_11_1": "assets/audio/voice_int/mix4_11_1.ogg",
+  "voice_mix4_24_1": "assets/audio/voice_int/mix4_24_1.ogg",
+  "sfx_mix3_26_1": "assets/audio/sfx/mix3_26_1.ogg",
+  "voice_mix3_25_1": "assets/audio/voice_int/mix3_25_1.ogg",
+  "sfx_mix4_12_1": "assets/audio/sfx/mix4_12_1.ogg",
+  "sfx_mix4_14_1": "assets/audio/sfx/mix4_14_1.ogg",
+  "sfx_mix4_6_1": "assets/audio/sfx/mix4_6_1.ogg",
+  "sfx_mix4_3_1": "assets/audio/sfx/mix4_3_1.ogg",
+  "sfx_mix4_4_1": "assets/audio/sfx/mix4_4_1.ogg",
+  "sfx_mix4_5_1": "assets/audio/sfx/mix4_5_1.ogg",
+  "sfx_mix4_1_1": "assets/audio/sfx/mix4_1_1.ogg",
+  "sfx_mix4_7_1": "assets/audio/sfx/mix4_7_1.ogg",
+  "sfx_mix4_8_1": "assets/audio/sfx/mix4_8_1.ogg",
+  "sfx_mix4_13_1": "assets/audio/sfx/mix4_13_1.ogg",
+  "sfx_mix4_20_1": "assets/audio/sfx/mix4_20_1.ogg",
+  "sfx_mix4_21_1": "assets/audio/sfx/mix4_21_1.ogg",
+  "sfx_mix4_10_1": "assets/audio/sfx/mix4_10_1.ogg",
+  "sfx_mix4_15_1": "assets/audio/sfx/mix4_15_1.ogg",
+  "sfx_mix4_22_1": "assets/audio/sfx/mix4_22_1.ogg",
+  "sfx_mix4_23_1": "assets/audio/sfx/mix4_23_1.ogg",
+  "sfx_mix4_16_1": "assets/audio/sfx/mix4_16_1.ogg",
+  "sfx_mix4_19_1": "assets/audio/sfx/mix4_19_1.ogg",
+  "sfx_mix4_18_1": "assets/audio/sfx/mix4_18_1.ogg",
+  "sfx_mix4_17_1": "assets/audio/sfx/mix4_17_1.ogg",
+  "sfx_mix4_2_1": "assets/audio/sfx/mix4_2_1.ogg",
+  "sfx_mix4_9_1": "assets/audio/sfx/mix4_9_1.ogg",
+  "sfx_mix4_11_1": "assets/audio/sfx/mix4_11_1.ogg",
+  "sfx_mix4_24_1": "assets/audio/sfx/mix4_24_1.ogg"
+ },
+ "loops": [
+  "bgm_loop",
+  "amb_night"
+ ],
+ "bgm": {
+  "intro": "bgm_intro",
+  "loop": "bgm_loop"
+ },
+ "ambience": {
+  "loop": "amb_night"
+ }
+}

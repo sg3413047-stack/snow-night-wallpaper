@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雪夜街头 · 互动壁纸</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="i18n.js"></script>
+<script defer src="vendor/spine-webgl-4.2.js"></script>
+<script defer src="vendor/spine-kit.js"></script>
+<script defer src="vendor/gestures.js"></script>
+<script defer src="vendor/sound.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="stage">
+  <div id="backdrop"></div>
+  <div id="scrim"></div>
+  <canvas id="art"></canvas>
+  <canvas id="snow"></canvas>
+  <div id="hints"></div>
+  <div id="hint-status"></div>
+  <div id="tools" hidden aria-label="互动道具"></div>
+  <div id="toast"></div>
+
+  <div id="controls">
+    <button id="btnReset" type="button" title="重置互动（回到第 1 段）" aria-label="重置互动">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"></path><path d="M4.5 4.5v4h4"></path>
+      </svg>
+    </button>
+    <button id="btnSettings" type="button" title="设置" aria-label="设置" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path>
+        <circle cx="15" cy="7" r="2.1"></circle><circle cx="9" cy="17" r="2.1"></circle>
+      </svg>
+    </button>
+  </div>
+
+  <aside id="panel" aria-label="壁纸设置" hidden>
+    <div class="panel-head"><span>壁纸设置</span><button id="panelClose" type="button" aria-label="关闭">×</button></div>
+    <div class="panel-body">
+      <div class="field">
+        <label>语言<small>界面文字</small></label>
+        <div class="seg" id="segLang">
+          <button type="button" data-v="zh">中文</button>
+          <button type="button" data-v="en">English</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>互动触点</label>
+        <div class="seg" id="segGuide">
+          <button type="button" data-v="off">关</button>
+          <button type="button" data-v="dots">圆点</button>
+          <button type="button" data-v="full">圆点＋提示</button>
+        </div>
+      </div>
+      <div class="field"><label>飘雪</label><button class="switch" type="button" data-key="snow" role="switch" aria-checked="false"></button></div>
+      <div class="field"><label>语音<small>角色台词</small></label><input id="optVoice" type="range" min="0" max="100" step="1" aria-label="语音音量"></div>
+      <div class="field"><label>互动音效<small>动作 / 反馈</small></label><input id="optSfx" type="range" min="0" max="100" step="1" aria-label="音效音量"></div>
+      <div class="field" id="fieldAmbience"><label>环境音<small>夜风 / 街景</small></label><input id="optAmbience" type="range" min="0" max="100" step="1" aria-label="环境音音量"></div>
+      <div class="field"><label>背景音乐<small>BGM</small></label><input id="optBgm" type="range" min="0" max="100" step="1" aria-label="音乐音量"></div>
+      <div class="field"><label>静音<small>全部声音</small></label><button class="switch" type="button" data-key="mute" role="switch" aria-checked="false"></button></div>
+      <div class="field" id="stageField">
+        <label>阶段<small>上一段 · 下一段</small></label>
+        <div class="stage-stepper">
+          <button id="stagePrev" class="stage-step" type="button" aria-label="上一段">‹</button>
+          <div class="seg" id="stageButtons"></div>
+          <button id="stageNext" class="stage-step" type="button" aria-label="下一段">›</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>画面尺度<small>和谐 · 未和谐</small></label>
+        <div class="seg" id="segVariant">
+          <button type="button" data-v="basic">和谐</button>
+          <button type="button" data-v="full">未和谐</button>
+        </div>
+      </div>
+      <details class="advanced">
+        <summary>高级选项</summary>
+        <div class="field" id="toolField" hidden>
+          <label>互动道具</label>
+          <div class="seg" id="panelTools"></div>
+        </div>
+        <div class="field"><label>道具栏<small>画面下方的胶囊</small></label><button class="switch" type="button" data-key="toolbar" role="switch" aria-checked="true"></button></div>
+        <div class="field"><label>画面缩放</label><input id="optZoom" type="range" min="100" max="160" step="1" aria-label="画面缩放"></div>
+        <div class="field"><label>飘雪密度</label><input id="optSnow" type="range" min="20" max="200" step="5" aria-label="飘雪密度"></div>
+        <div class="field"><label>上下位置</label><input id="optOffset" type="range" min="-25" max="25" step="1" aria-label="上下位置"></div>
+        <div class="field">
+          <label>画面适配</label>
+          <div class="seg" id="segCrop">
+            <button type="button" data-v="fit">完整</button>
+            <button type="button" data-v="cover">满屏裁切</button>
+          </div>
+        </div>
+        <div class="field"><label>互动</label><button class="switch" type="button" data-key="interaction" role="switch" aria-checked="false"></button></div>
+      </details>
+    </div>
+  </aside>
+
+  <div id="loader">
+    <div class="loader-title">雪夜街头</div>
+    <div class="loader-bar"><i id="bar"></i></div>
+    <div class="loader-msg" id="msg">正在载入…</div>
+  </div>
+</div>
+</body>
+</html>
