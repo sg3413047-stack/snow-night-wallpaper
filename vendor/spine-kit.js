@@ -54,7 +54,7 @@
   };
 
   K.resizeCanvas = (canvas, renderer) => {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = window.__wpRenderDprCap || Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.max(1, Math.round(canvas.clientWidth * dpr));
     canvas.height = Math.max(1, Math.round(canvas.clientHeight * dpr));
     if (renderer) {

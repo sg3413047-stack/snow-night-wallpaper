@@ -217,7 +217,7 @@
   }
 
   function applyMask() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = window.__wpRenderDprCap || Math.min(window.devicePixelRatio || 1, 2);
     const width = el.art.clientWidth;
     const height = el.art.clientHeight;
     const half = (view.artWidth / dpr) / 2;
@@ -1013,11 +1013,24 @@
     requestAnimationFrame(loop);
   }
 
+  // 自适应渲染分辨率：手机像素密度高、GPU 弱，掉帧时自动降分辨率保流畅。
+  const DPR_MAX = Math.min(window.devicePixelRatio || 1, 2);
+  window.__wpRenderDprCap = DPR_MAX;
+  let perfTime = 0, perfFrames = 0, perfLast = 0;
+
   function loop(now) {
     requestAnimationFrame(loop);
     const dt = view.lastFrame ? Math.min((now - view.lastFrame) / 1000, 0.1) : 0;
     view.lastFrame = now;
     if (document.hidden || !view.ready || !view.scene) return;
+    perfTime += dt; perfFrames++;
+    if (now - perfLast > 2000 && perfFrames > 20) {
+      const avg = perfTime / perfFrames;
+      const cap = window.__wpRenderDprCap;
+      if (avg > 0.024 && cap > 1) { window.__wpRenderDprCap = Math.max(1, cap - 0.5); resize(); }
+      else if (avg < 0.013 && cap < DPR_MAX) { window.__wpRenderDprCap = Math.min(DPR_MAX, cap + 0.5); resize(); }
+      perfTime = 0; perfFrames = 0; perfLast = now;
+    }
     const { gestures, state, skeleton } = view.scene;
     gestures.tick(now, dt);
     state.update(dt);
