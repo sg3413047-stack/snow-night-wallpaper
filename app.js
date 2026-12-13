@@ -746,7 +746,9 @@
   }
 
   function bindInput() {
+    let lastPointerType = 'mouse';
     el.art.addEventListener('pointerdown', event => {
+      lastPointerType = event.pointerType || 'mouse';
       if (!view.ready || !view.scene || event.button !== 0) return;
       unlockSound();
       if (!OPTIONS.interaction) return;
@@ -823,8 +825,10 @@
     });
     el.art.addEventListener('pointerleave', () => { el.art.style.cursor = 'default'; view.swipe = null; });
     // Double click anywhere resets the interaction to its first stage.
+    // Touch double-taps are normal interaction on mobile, so only mouse triggers reset.
     el.art.addEventListener('dblclick', () => {
       if (!view.scene) return;
+      if (lastPointerType !== 'mouse') return;
       view.scene.gestures.restart();
       unlockSound();
     });
