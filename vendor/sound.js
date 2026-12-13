@@ -151,6 +151,21 @@ class SceneSound {
     return this.buffers.get(event);
   }
 
+  // 预加载全部音频（限量并发），避免首次播放时边下边播导致音画不同步。
+  preloadAll(concurrency = 6) {
+    if (!this.context || this._preloading) return;
+    this._preloading = true;
+    const events = Object.keys(this.files);
+    let cursor = 0;
+    const worker = async () => {
+      while (cursor < events.length) {
+        const event = events[cursor++];
+        try { await this.buffer(event); } catch {}
+      }
+    };
+    for (let k = 0; k < concurrency; k++) worker();
+  }
+
   source(buffer, time, loop = false, bus = 'sfx') {
     const source = this.context.createBufferSource();
     source.buffer = buffer;

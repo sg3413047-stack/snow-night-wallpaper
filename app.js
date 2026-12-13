@@ -377,7 +377,7 @@
     if (!view.sound) return;
     try {
       view.sound.unlock();
-      view.sound.ready?.then(() => applySound());
+      view.sound.ready?.then(() => { applySound(); view.sound.preloadAll(); });
     } catch {}
   }
 
