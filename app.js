@@ -366,7 +366,8 @@
     applyTransform();
     applyMask();
     draw();
-    if (view.scene && !view.baked && !view.pan && !view.pinchActive) bakeBackdrop();
+    view.baked = false;
+    if (view.scene && !view.pan && !view.pinchActive && !view.momentum) bakeBackdrop();
   }
 
   // 缩放/平移停下后再重烘背景，避免拖动过程中反复读像素卡顿。
@@ -375,7 +376,7 @@
     view.baked = false;
     clearTimeout(bakeTimer);
     bakeTimer = setTimeout(() => {
-      if (view.scene && !view.pan && !view.pinchActive) bakeBackdrop();
+      if (view.scene && !view.pan && !view.pinchActive && !view.momentum) bakeBackdrop();
     }, 250);
   }
 
@@ -937,9 +938,12 @@
         const p = view.pan;
         view.pan = null;
         try { el.art.releasePointerCapture(event.pointerId); } catch {}
-        // 松手后带惯性继续滑，速度衰减到阈值停止。
-        if (Math.hypot(p.vx, p.vy) > 40) {
-          view.momentum = { vx: p.vx, vy: p.vy };
+        // 松手后带惯性继续滑；松手前已停住则不甩。
+        const idle = performance.now() - p.lt;
+        const keep = Math.exp(-Math.max(0, idle - 60) / 90);
+        const vx = p.vx * keep, vy = p.vy * keep;
+        if (Math.hypot(vx, vy) > 40) {
+          view.momentum = { vx, vy };
         } else {
           queueBake();
         }
