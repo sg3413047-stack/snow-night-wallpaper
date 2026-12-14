@@ -747,8 +747,26 @@
 
   function bindInput() {
     let lastPointerType = 'mouse';
+    // 滚轮 / 双指捏合缩放画面（100%~300%）。
+    const pinchPointers = new Map();
+    let pinch = null;
+    function zoomTo(value) {
+      const next = Math.max(100, Math.min(300, value));
+      if (Math.abs(next - OPTIONS.zoom) < 0.5) return;
+      setOption('zoom', Math.round(next));
+    }
     el.art.addEventListener('pointerdown', event => {
       lastPointerType = event.pointerType || 'mouse';
+      if (event.pointerType === 'touch') {
+        pinchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pinchPointers.size === 2) {
+          const [a, b] = [...pinchPointers.values()];
+          pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: OPTIONS.zoom };
+          view.scene?.gestures.cancel();
+          view.pointer = null; view.swipe = null; view.dragStart = null;
+          delete el.art.dataset.gesture;
+        }
+      }
       if (!view.ready || !view.scene || event.button !== 0) return;
       unlockSound();
       if (!OPTIONS.interaction) return;
@@ -766,6 +784,15 @@
       }
     });
     el.art.addEventListener('pointermove', event => {
+      if (pinchPointers.has(event.pointerId)) {
+        pinchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pinch && pinchPointers.size === 2) {
+          const [a, b] = [...pinchPointers.values()];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+          zoomTo(pinch.zoom * dist / pinch.dist);
+          return;
+        }
+      }
       if (!view.scene) return;
       const world = toWorld(event.clientX, event.clientY);
       if (view.pointer === event.pointerId) {
@@ -796,6 +823,8 @@
       }
     });
     const release = event => {
+      pinchPointers.delete(event.pointerId);
+      if (pinchPointers.size < 2) pinch = null;
       if (!view.scene) return;
       if (view.swipeConsumed) {
         view.swipeConsumed = false;
@@ -818,6 +847,8 @@
     };
     el.art.addEventListener('pointerup', release);
     el.art.addEventListener('pointercancel', event => {
+      pinchPointers.delete(event.pointerId);
+      if (pinchPointers.size < 2) pinch = null;
       view.scene?.gestures.cancel(event.pointerId);
       view.pointer = null;
       view.swipe = null;
@@ -833,15 +864,11 @@
       unlockSound();
     });
     el.art.addEventListener('contextmenu', event => event.preventDefault());
-    // Wheel is a shortcut for the same tool switch shown at the bottom.
+    // Wheel zooms the artwork; tool switching stays on the bottom capsule.
     el.art.addEventListener('wheel', event => {
-      if (!view.scene || !OPTIONS.interaction) return;
-      const gestures = view.scene.gestures;
-      const tools = gestures.tools;
-      if (tools.length < 2) return;
+      if (!view.ready) return;
       event.preventDefault();
-      const current = tools.findIndex(tool => tool.id === gestures.tool.id);
-      chooseTool(tools[(current + 1) % tools.length].id);
+      zoomTo(OPTIONS.zoom * Math.exp(-event.deltaY * 0.0015));
     }, { passive: false });
   }
 
