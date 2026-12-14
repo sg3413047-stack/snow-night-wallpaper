@@ -532,3 +532,28 @@ html, body {
 
 .stage-step:hover:not(:disabled) { background: rgba(232, 201, 138, 0.2); color: #ffe9c2; }
 .stage-step:disabled { opacity: 0.35; cursor: default; }
+
+/* immersive mode: fullscreen, hide chrome buttons, keep a faint exit key */
+#btnExitImmersive {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 40;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(10, 12, 18, 0.35);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  backdrop-filter: blur(6px);
+}
+body.immersive #btnExitImmersive { opacity: 0.45; pointer-events: auto; }
+body.immersive #btnExitImmersive:hover { opacity: 0.95; }
+body.immersive #controls,
+body.immersive #tools { display: none; }

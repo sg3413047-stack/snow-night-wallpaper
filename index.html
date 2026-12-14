@@ -2,7 +2,11 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#05060a">
 <title>雪夜街头 · 互动壁纸</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="i18n.js"></script>
@@ -35,7 +39,16 @@
         <circle cx="15" cy="7" r="2.1"></circle><circle cx="9" cy="17" r="2.1"></circle>
       </svg>
     </button>
+    <button id="btnImmersive" type="button" title="沉浸模式（隐藏浏览器界面）" aria-label="沉浸模式">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="M20 20l-4.2-4.2"></path>
+        <path d="M11 8.5v5M8.5 11h5"></path>
+      </svg>
+    </button>
   </div>
+
+  <button id="btnExitImmersive" type="button" title="退出沉浸" aria-label="退出沉浸">×</button>
 
   <aside id="panel" aria-label="壁纸设置" hidden>
     <div class="panel-head"><span>壁纸设置</span><button id="panelClose" type="button" aria-label="关闭">×</button></div>

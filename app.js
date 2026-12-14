@@ -204,8 +204,9 @@
       : (H / box.height) * zoom;
     const artHeight = box.height * scale;
     const artWidth = box.width * scale;
-    const maxShift = Math.max(0, (artHeight - H) / 2);
-    const maxShiftX = Math.max(0, (artWidth - W) / 2);
+    // 任何时候都允许拖动画面：保留至少 20% 画面在屏幕内，其余自由移动。
+    const maxShift = (artHeight + H) / 2 * 0.8;
+    const maxShiftX = (artWidth + W) / 2 * 0.8;
     const wanted = (OPTIONS.offsetY / 100) * H * 0.5;
     const wantedX = (OPTIONS.offsetX / 100) * W * 0.5;
     view.scale = scale;
@@ -213,7 +214,7 @@
     view.artHeight = artHeight;
     view.shiftY = Math.max(-maxShift, Math.min(maxShift, wanted));
     view.shiftX = Math.max(-maxShiftX, Math.min(maxShiftX, wantedX));
-    view.canPan = maxShift > 0 || maxShiftX > 0;
+    view.canPan = true;
   }
 
   function applyTransform() {
@@ -684,6 +685,37 @@
     $('optSnow').value = String(OPTIONS.snowAmount);
   }
 
+  // ---------- 沉浸模式 ----------
+  // 全屏隐藏浏览器顶栏/标签页，画面内只留一个半透明退出键。
+  function syncImmersive() {
+    const on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    document.body.classList.toggle('immersive', on);
+  }
+  function enterImmersive() {
+    const root = $('stage');
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if (req) {
+      try {
+        const result = req.call(root);
+        if (result && result.catch) result.catch(() => toast('浏览器拒绝了全屏请求'));
+      } catch { toast('浏览器拒绝了全屏请求'); }
+    } else if (navigator.standalone) {
+      document.body.classList.add('immersive');
+    } else {
+      toast('此浏览器不支持全屏：请「添加到主屏幕」后从图标进入');
+    }
+  }
+  function exitImmersive() {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if ((document.fullscreenElement || document.webkitFullscreenElement) && exit) {
+      try { exit.call(document); } catch {}
+    }
+    document.body.classList.remove('immersive');
+  }
+  document.addEventListener('fullscreenchange', syncImmersive);
+  document.addEventListener('webkitfullscreenchange', syncImmersive);
+  if (navigator.standalone) document.body.classList.add('immersive');
+
   let controlsTimer = 0;
   function showControls() {
     if (!el.controls || OPTIONS.panel === false) return;
@@ -727,6 +759,8 @@
       openPanel(el.panel.hidden);
     });
     el.btnReset.addEventListener('click', event => { event.stopPropagation(); resetInteraction(); });
+    $('btnImmersive').addEventListener('click', event => { event.stopPropagation(); enterImmersive(); });
+    $('btnExitImmersive').addEventListener('click', event => { event.stopPropagation(); exitImmersive(); });
     el.stagePrev.addEventListener('click', event => { event.stopPropagation(); stepStage(-1); });
     el.stageNext.addEventListener('click', event => { event.stopPropagation(); stepStage(1); });
     el.panelClose.addEventListener('click', () => openPanel(false));
@@ -772,10 +806,24 @@
     // 滚轮 / 双指捏合缩放画面（100%~300%）。
     const pinchPointers = new Map();
     let pinch = null;
-    function zoomTo(value) {
-      const next = Math.max(100, Math.min(300, value));
-      if (Math.abs(next - OPTIONS.zoom) < 0.5) return;
-      setOption('zoom', Math.round(next));
+    // 以指针/捏合中心为锚点缩放：指哪放大哪，锚点下的画面保持不动。
+    function zoomAt(factor, cx, cy) {
+      const old = OPTIONS.zoom;
+      const next = Math.round(Math.max(100, Math.min(300, old * factor)));
+      if (next === old) return;
+      const k = next / old;
+      const dpr = window.__wpRenderDprCap || Math.min(window.devicePixelRatio || 1, 2);
+      const W = window.innerWidth, H = window.innerHeight;
+      const sx = view.shiftX / dpr, syS = -view.shiftY / dpr;
+      const px = cx - W / 2, py = cy - H / 2;
+      const nx = px - k * (px - sx);
+      const nyS = py - k * (py - syS);
+      OPTIONS.zoom = next;
+      OPTIONS.offsetX = Math.max(-100, Math.min(100, nx / (W * 0.5) * 100));
+      OPTIONS.offsetY = Math.max(-100, Math.min(100, -nyS / (H * 0.5) * 100));
+      onOption('zoom');
+      syncPanel();
+      queueSave();
     }
     function applyPan(ox, oy) {
       OPTIONS.offsetX = Math.max(-100, Math.min(100, ox));
@@ -810,8 +858,8 @@
         el.art.setPointerCapture(event.pointerId);
         el.art.dataset.gesture = 'active';
       } else if (view.canPan && !pinch) {
-        // 放大后有可移动空间时，空白处拖动 = 平移画面。
-        view.pan = { id: event.pointerId, x: event.clientX, y: event.clientY, ox: OPTIONS.offsetX, oy: OPTIONS.offsetY };
+        // 空白处拖动 = 平移画面（任何缩放级别都可用）。
+        view.pan = { id: event.pointerId, x: event.clientX, y: event.clientY, ox: OPTIONS.offsetX, oy: OPTIONS.offsetY, time: performance.now() };
         el.art.setPointerCapture(event.pointerId);
       } else {
         // 空白处按下的手指/鼠标先记下来，抬起时判断是不是「上滑返回上一段」。
@@ -824,9 +872,11 @@
         if (pinch && pinchPointers.size === 2) {
           const [a, b] = [...pinchPointers.values()];
           const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-          zoomTo(pinch.zoom * dist / pinch.dist);
-          applyPan(pinch.ox + ((a.x + b.x) / 2 - pinch.mx) / (window.innerWidth * 0.5) * 100,
-            pinch.oy + ((a.y + b.y) / 2 - pinch.my) / (window.innerHeight * 0.5) * 100);
+          const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
+          zoomAt((pinch.zoom * dist / pinch.dist) / OPTIONS.zoom, midX, midY);
+          applyPan(OPTIONS.offsetX + (midX - pinch.mx) / (window.innerWidth * 0.5) * 100,
+            OPTIONS.offsetY + (midY - pinch.my) / (window.innerHeight * 0.5) * 100);
+          pinch.mx = midX; pinch.my = midY;
           return;
         }
       }
@@ -873,9 +923,19 @@
         view.pinchActive = false;
       }
       if (view.pan && view.pan.id === event.pointerId) {
+        const p = view.pan;
+        const dx = event.clientX - p.x, dy = event.clientY - p.y;
+        const elapsed = performance.now() - p.time;
         view.pan = null;
         try { el.art.releasePointerCapture(event.pointerId); } catch {}
-        queueBake();
+        // 快速上滑仍保留原「返回上一段」手势；慢拖 = 平移。
+        if (elapsed < 350 && dy < -80 && Math.abs(dx) < Math.abs(dy) * 0.9) {
+          OPTIONS.offsetX = p.ox; OPTIONS.offsetY = p.oy;
+          onOption('offsetX'); syncPanel();
+          goBackStage();
+        } else {
+          queueBake();
+        }
         return;
       }
       if (!view.scene) return;
@@ -918,11 +978,11 @@
       unlockSound();
     });
     el.art.addEventListener('contextmenu', event => event.preventDefault());
-    // Wheel zooms the artwork; tool switching stays on the bottom capsule.
+    // Wheel zooms at the cursor position; tool switching stays on the bottom capsule.
     el.art.addEventListener('wheel', event => {
       if (!view.ready) return;
       event.preventDefault();
-      zoomTo(OPTIONS.zoom * Math.exp(-event.deltaY * 0.0015));
+      zoomAt(Math.exp(-event.deltaY * 0.0015), event.clientX, event.clientY);
     }, { passive: false });
   }
 
