@@ -71,6 +71,7 @@
     shiftX: 0,
     canPan: false,
     pan: null,
+    momentum: null,
     pinchActive: false,
     artWidth: 0,
     artHeight: 0,
@@ -826,8 +827,8 @@
       queueSave();
     }
     function applyPan(ox, oy) {
-      OPTIONS.offsetX = Math.max(-100, Math.min(100, ox));
-      OPTIONS.offsetY = Math.max(-100, Math.min(100, oy));
+      OPTIONS.offsetX = Math.max(-200, Math.min(200, ox));
+      OPTIONS.offsetY = Math.max(-200, Math.min(200, oy));
       onOption('offsetX');
       syncPanel();
       queueSave();
@@ -842,6 +843,7 @@
             mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, ox: OPTIONS.offsetX, oy: OPTIONS.offsetY };
           view.scene?.gestures.cancel();
           view.pointer = null; view.swipe = null; view.dragStart = null; view.pan = null;
+          view.momentum = null;
           view.pinchActive = true;
           delete el.art.dataset.gesture;
         }
@@ -858,8 +860,10 @@
         el.art.setPointerCapture(event.pointerId);
         el.art.dataset.gesture = 'active';
       } else if (view.canPan && !pinch) {
-        // 空白处拖动 = 平移画面（任何缩放级别都可用）。
-        view.pan = { id: event.pointerId, x: event.clientX, y: event.clientY, ox: OPTIONS.offsetX, oy: OPTIONS.offsetY, time: performance.now() };
+        // 空白处拖动 = 平移画面（任何缩放级别都可用），画面跟手。
+        view.momentum = null;
+        view.pan = { id: event.pointerId, x: event.clientX, y: event.clientY, ox: OPTIONS.offsetX, oy: OPTIONS.offsetY,
+          lx: event.clientX, ly: event.clientY, lt: performance.now(), vx: 0, vy: 0 };
         el.art.setPointerCapture(event.pointerId);
       } else {
         // 空白处按下的手指/鼠标先记下来，抬起时判断是不是「上滑返回上一段」。
@@ -875,15 +879,22 @@
           const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
           zoomAt((pinch.zoom * dist / pinch.dist) / OPTIONS.zoom, midX, midY);
           applyPan(OPTIONS.offsetX + (midX - pinch.mx) / (window.innerWidth * 0.5) * 100,
-            OPTIONS.offsetY + (midY - pinch.my) / (window.innerHeight * 0.5) * 100);
+            OPTIONS.offsetY - (midY - pinch.my) / (window.innerHeight * 0.5) * 100);
           pinch.mx = midX; pinch.my = midY;
           return;
         }
       }
       if (view.pan && view.pan.id === event.pointerId) {
-        const dx = event.clientX - view.pan.x, dy = event.clientY - view.pan.y;
-        applyPan(view.pan.ox + dx / (window.innerWidth * 0.5) * 100,
-          view.pan.oy + dy / (window.innerHeight * 0.5) * 100);
+        const p = view.pan;
+        const now = performance.now();
+        const dtm = Math.max(1, now - p.lt);
+        // 画面跟手：右拖右移、下拖下移（屏幕 Y 向下，选项 Y 向上，故取负）。
+        const dox = (event.clientX - p.lx) / (window.innerWidth * 0.5) * 100;
+        const doy = -(event.clientY - p.ly) / (window.innerHeight * 0.5) * 100;
+        p.vx = p.vx * 0.5 + (dox / dtm * 1000) * 0.5;
+        p.vy = p.vy * 0.5 + (doy / dtm * 1000) * 0.5;
+        p.lx = event.clientX; p.ly = event.clientY; p.lt = now;
+        applyPan(OPTIONS.offsetX + dox, OPTIONS.offsetY + doy);
         return;
       }
       if (!view.scene) return;
@@ -924,15 +935,11 @@
       }
       if (view.pan && view.pan.id === event.pointerId) {
         const p = view.pan;
-        const dx = event.clientX - p.x, dy = event.clientY - p.y;
-        const elapsed = performance.now() - p.time;
         view.pan = null;
         try { el.art.releasePointerCapture(event.pointerId); } catch {}
-        // 快速上滑仍保留原「返回上一段」手势；慢拖 = 平移。
-        if (elapsed < 350 && dy < -80 && Math.abs(dx) < Math.abs(dy) * 0.9) {
-          OPTIONS.offsetX = p.ox; OPTIONS.offsetY = p.oy;
-          onOption('offsetX'); syncPanel();
-          goBackStage();
+        // 松手后带惯性继续滑，速度衰减到阈值停止。
+        if (Math.hypot(p.vx, p.vy) > 40) {
+          view.momentum = { vx: p.vx, vy: p.vy };
         } else {
           queueBake();
         }
@@ -982,6 +989,7 @@
     el.art.addEventListener('wheel', event => {
       if (!view.ready) return;
       event.preventDefault();
+      view.momentum = null;
       zoomAt(Math.exp(-event.deltaY * 0.0015), event.clientX, event.clientY);
     }, { passive: false });
   }
@@ -1171,6 +1179,16 @@
       if (avg > 0.024 && cap > 1) { window.__wpRenderDprCap = Math.max(1, cap - 0.5); resize(); }
       else if (avg < 0.013 && cap < DPR_MAX) { window.__wpRenderDprCap = Math.min(DPR_MAX, cap + 0.5); resize(); }
       perfTime = 0; perfFrames = 0; perfLast = now;
+    }
+    // 惯性滑动：松手后画面继续滑，摩擦衰减；碰到边界或速度过低停止。
+    if (view.momentum && dt > 0) {
+      const m = view.momentum;
+      const sx0 = view.shiftX, sy0 = view.shiftY;
+      applyPan(OPTIONS.offsetX + m.vx * dt, OPTIONS.offsetY + m.vy * dt);
+      const decay = Math.exp(-3.5 * dt);
+      m.vx *= decay; m.vy *= decay;
+      const stuck = view.shiftX === sx0 && view.shiftY === sy0;
+      if (stuck || Math.hypot(m.vx, m.vy) < 20) { view.momentum = null; queueBake(); }
     }
     const { gestures, state, skeleton } = view.scene;
     gestures.tick(now, dt);
