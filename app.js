@@ -35,7 +35,7 @@
   // Wallpaper Engine overrides these through project.json properties.
   // 默认值（2026-12-05 按当前画面调好的设置固化）：
   const OPTIONS = {
-    zoom: 130,    offsetY: 9,
+    zoom: 130,    offsetY: 9,    offsetX: 0,
     crop: 'fit',
     snow: true,
     snowAmount: 100,
@@ -68,6 +68,10 @@
     sound: null,
     scale: 1,
     shiftY: 0,
+    shiftX: 0,
+    canPan: false,
+    pan: null,
+    pinchActive: false,
     artWidth: 0,
     artHeight: 0,
     pointer: null,
@@ -199,12 +203,17 @@
       ? Math.max(W / box.width, H / box.height) * zoom
       : (H / box.height) * zoom;
     const artHeight = box.height * scale;
+    const artWidth = box.width * scale;
     const maxShift = Math.max(0, (artHeight - H) / 2);
+    const maxShiftX = Math.max(0, (artWidth - W) / 2);
     const wanted = (OPTIONS.offsetY / 100) * H * 0.5;
+    const wantedX = (OPTIONS.offsetX / 100) * W * 0.5;
     view.scale = scale;
-    view.artWidth = box.width * scale;
-    view.artHeight = box.height * scale;
+    view.artWidth = artWidth;
+    view.artHeight = artHeight;
     view.shiftY = Math.max(-maxShift, Math.min(maxShift, wanted));
+    view.shiftX = Math.max(-maxShiftX, Math.min(maxShiftX, wantedX));
+    view.canPan = maxShift > 0 || maxShiftX > 0;
   }
 
   function applyTransform() {
@@ -212,7 +221,7 @@
     const box = frameBox();
     const skeleton = view.scene.skeleton;
     skeleton.scaleX = skeleton.scaleY = view.scale;
-    skeleton.x = -box.cx * view.scale;
+    skeleton.x = -box.cx * view.scale + view.shiftX;
     skeleton.y = -box.cy * view.scale + view.shiftY;
   }
 
@@ -221,8 +230,9 @@
     const width = el.art.clientWidth;
     const height = el.art.clientHeight;
     const half = (view.artWidth / dpr) / 2;
-    const left = width / 2 - half;
-    const right = width / 2 + half;
+    const shift = view.shiftX / dpr;
+    const left = width / 2 - half + shift;
+    const right = width / 2 + half + shift;
     const feather = Math.max(60, Math.min(190, height * 0.105));
     const gradient = 'linear-gradient(90deg, rgba(0,0,0,0) ' + (left - feather) + 'px, #000 ' +
       (left + feather) + 'px, #000 ' + (right - feather) + 'px, rgba(0,0,0,0) ' + (right + feather) + 'px)';
@@ -272,9 +282,9 @@
       pano.height = ph;
       const ctx = pano.getContext('2d');
 
-      const artLeft = (w - view.artWidth) / 2;
+      const artLeft = (w - view.artWidth) / 2 + view.shiftX;
       const artRight = artLeft + view.artWidth;
-      const artTop = (h - view.artHeight) / 2;
+      const artTop = (h - view.artHeight) / 2 + view.shiftY;
       const gapLeft = Math.max(0, artLeft);
       const gapRight = Math.max(0, w - artRight);
 
@@ -354,7 +364,17 @@
     applyTransform();
     applyMask();
     draw();
-    if (view.scene && !view.baked) bakeBackdrop();
+    if (view.scene && !view.baked && !view.pan && !view.pinchActive) bakeBackdrop();
+  }
+
+  // 缩放/平移停下后再重烘背景，避免拖动过程中反复读像素卡顿。
+  let bakeTimer = 0;
+  function queueBake() {
+    view.baked = false;
+    clearTimeout(bakeTimer);
+    bakeTimer = setTimeout(() => {
+      if (view.scene && !view.pan && !view.pinchActive) bakeBackdrop();
+    }, 250);
   }
 
   // ---------- sound ----------
@@ -660,6 +680,7 @@
     }
     $('optZoom').value = String(OPTIONS.zoom);
     $('optOffset').value = String(OPTIONS.offsetY);
+    $('optOffsetX').value = String(OPTIONS.offsetX);
     $('optSnow').value = String(OPTIONS.snowAmount);
   }
 
@@ -729,6 +750,7 @@
     }
     $('optZoom').addEventListener('input', event => setOption('zoom', event.target.value));
     $('optOffset').addEventListener('input', event => setOption('offsetY', event.target.value));
+    $('optOffsetX').addEventListener('input', event => setOption('offsetX', event.target.value));
     $('optSnow').addEventListener('input', event => setOption('snowAmount', event.target.value));
 
     document.addEventListener('pointerdown', event => {
@@ -755,29 +777,42 @@
       if (Math.abs(next - OPTIONS.zoom) < 0.5) return;
       setOption('zoom', Math.round(next));
     }
+    function applyPan(ox, oy) {
+      OPTIONS.offsetX = Math.max(-100, Math.min(100, ox));
+      OPTIONS.offsetY = Math.max(-100, Math.min(100, oy));
+      onOption('offsetX');
+      syncPanel();
+      queueSave();
+    }
     el.art.addEventListener('pointerdown', event => {
       lastPointerType = event.pointerType || 'mouse';
       if (event.pointerType === 'touch') {
         pinchPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
         if (pinchPointers.size === 2) {
           const [a, b] = [...pinchPointers.values()];
-          pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: OPTIONS.zoom };
+          pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: OPTIONS.zoom,
+            mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, ox: OPTIONS.offsetX, oy: OPTIONS.offsetY };
           view.scene?.gestures.cancel();
-          view.pointer = null; view.swipe = null; view.dragStart = null;
+          view.pointer = null; view.swipe = null; view.dragStart = null; view.pan = null;
+          view.pinchActive = true;
           delete el.art.dataset.gesture;
         }
       }
       if (!view.ready || !view.scene || event.button !== 0) return;
       unlockSound();
-      if (!OPTIONS.interaction) return;
       const gestures = view.scene.gestures;
-      if (gestures.inputLocked) return;
       const world = toWorld(event.clientX, event.clientY);
-      if (gestures.start(event.pointerId, { x: event.clientX, y: event.clientY }, world, performance.now())) {
+      const started = OPTIONS.interaction && !gestures.inputLocked && !pinch &&
+        gestures.start(event.pointerId, { x: event.clientX, y: event.clientY }, world, performance.now());
+      if (started) {
         view.pointer = event.pointerId;
         view.dragStart = { id: event.pointerId, x: event.clientX, y: event.clientY, time: performance.now() };
         el.art.setPointerCapture(event.pointerId);
         el.art.dataset.gesture = 'active';
+      } else if (view.canPan && !pinch) {
+        // 放大后有可移动空间时，空白处拖动 = 平移画面。
+        view.pan = { id: event.pointerId, x: event.clientX, y: event.clientY, ox: OPTIONS.offsetX, oy: OPTIONS.offsetY };
+        el.art.setPointerCapture(event.pointerId);
       } else {
         // 空白处按下的手指/鼠标先记下来，抬起时判断是不是「上滑返回上一段」。
         view.swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, time: performance.now() };
@@ -790,8 +825,16 @@
           const [a, b] = [...pinchPointers.values()];
           const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
           zoomTo(pinch.zoom * dist / pinch.dist);
+          applyPan(pinch.ox + ((a.x + b.x) / 2 - pinch.mx) / (window.innerWidth * 0.5) * 100,
+            pinch.oy + ((a.y + b.y) / 2 - pinch.my) / (window.innerHeight * 0.5) * 100);
           return;
         }
+      }
+      if (view.pan && view.pan.id === event.pointerId) {
+        const dx = event.clientX - view.pan.x, dy = event.clientY - view.pan.y;
+        applyPan(view.pan.ox + dx / (window.innerWidth * 0.5) * 100,
+          view.pan.oy + dy / (window.innerHeight * 0.5) * 100);
+        return;
       }
       if (!view.scene) return;
       const world = toWorld(event.clientX, event.clientY);
@@ -824,7 +867,17 @@
     });
     const release = event => {
       pinchPointers.delete(event.pointerId);
-      if (pinchPointers.size < 2) pinch = null;
+      if (pinchPointers.size < 2) {
+        if (pinch) queueBake();
+        pinch = null;
+        view.pinchActive = false;
+      }
+      if (view.pan && view.pan.id === event.pointerId) {
+        view.pan = null;
+        try { el.art.releasePointerCapture(event.pointerId); } catch {}
+        queueBake();
+        return;
+      }
       if (!view.scene) return;
       if (view.swipeConsumed) {
         view.swipeConsumed = false;
@@ -848,7 +901,8 @@
     el.art.addEventListener('pointerup', release);
     el.art.addEventListener('pointercancel', event => {
       pinchPointers.delete(event.pointerId);
-      if (pinchPointers.size < 2) pinch = null;
+      if (pinchPointers.size < 2) { pinch = null; view.pinchActive = false; }
+      view.pan = null;
       view.scene?.gestures.cancel(event.pointerId);
       view.pointer = null;
       view.swipe = null;
@@ -1082,6 +1136,7 @@
     switch (key) {
       case 'zoom':
       case 'offsetY':
+      case 'offsetX':
       case 'crop':
         layout();
         applyTransform();
@@ -1090,6 +1145,7 @@
           K.updateWorldTransform(view.scene.skeleton, SP.Physics && SP.Physics.update);
           draw();
         }
+        queueBake();
         break;
       case 'snow':
       case 'snowAmount':
